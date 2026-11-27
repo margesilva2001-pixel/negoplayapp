@@ -17,13 +17,18 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Instalar EAS CLI
         run: npm install -g eas-cli
 
       - name: Instalar dependências
         run: npm install
+
+      - name: Vincular projeto ao Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas init --account margehenrik --non-interactive
 
       - name: Gerar APK
         env:
